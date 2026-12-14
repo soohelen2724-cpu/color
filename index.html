@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>이수중 미술 조색마스터 - 더 컬러 알케미스트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Jua&family=Cinzel:wght@500;700&display=swap');
+
+:root{
+  --wood-dark:#1d140d;
+  --wood:#33231554;
+  --wood2:#3a2615;
+  --wood-light:#5c3d22;
+  --gold:#e8c468;
+  --gold-deep:#b8860b;
+  --gold-bright:#ffe9a8;
+  --parchment:#f1e3bd;
+  --parchment-dark:#e1cd99;
+  --ink:#3b2a18;
+  --magic:#8a5cf6;
+  --magic-glow:rgba(138,92,246,.55);
+  --danger:#d6372f;
+  --success:#3f9a5a;
+  --panel-border: 2px solid rgba(232,196,104,.55);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  color:var(--parchment);
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255,210,120,.12), transparent 60%),
+    repeating-linear-gradient(115deg, #241a10 0 2px, #2b1f12 2px 4px),
+    linear-gradient(180deg,#1b130c,#120d08 70%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.sparkle{position:fixed;border-radius:50%;background:var(--gold-bright);opacity:.0;pointer-events:none;
+  box-shadow:0 0 6px 2px var(--gold-bright);animation:spark 5s linear infinite;}
+@keyframes spark{
+  0%{opacity:0; transform:translateY(0) scale(.4);}
+  10%{opacity:.9;}
+  90%{opacity:.4;}
+  100%{opacity:0; transform:translateY(-120px) scale(1.1);}
+}
+
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+
+/* ---------- HOME ---------- */
+#screen-home{
+  display:none;
+  position:relative;
+  padding:40px 24px 60px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 18%, rgba(140,95,30,.25), transparent 65%);
+}
+#screen-home.active{display:flex;align-items:center;justify-content:center;}
+.home-frame{
+  position:relative;
+  width:min(920px,94vw);
+  padding:46px 40px 40px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,222,150,.08), transparent 60%),
+    linear-gradient(160deg,#2a1c10,#1b130b 80%);
+  border:2px solid rgba(232,196,104,.35);
+  border-radius:18px;
+  box-shadow:
+    0 0 0 8px rgba(0,0,0,.25) inset,
+    0 20px 60px rgba(0,0,0,.6);
+}
+.home-frame::before,.home-frame::after{
+  content:"✦";
+  position:absolute;color:var(--gold);font-size:22px;opacity:.8;text-shadow:0 0 8px var(--gold-bright);
+}
+.home-frame::before{top:12px;left:16px;}
+.home-frame::after{bottom:12px;right:16px;}
+.corner{position:absolute;color:var(--gold);font-size:22px;opacity:.8;text-shadow:0 0 8px var(--gold-bright);}
+.corner.tr{top:12px;right:16px;}
+.corner.bl{bottom:12px;left:16px;}
+
+.eyebrow{
+  text-align:center;font-family:'Cinzel',serif;letter-spacing:.35em;font-size:12px;
+  color:var(--gold); opacity:.85; margin-bottom:10px;
+}
+.school-tag{
+  text-align:center;font-size:14px;color:var(--parchment-dark);opacity:.8;margin-bottom:4px;
+}
+h1.title{
+  font-family:'Noto Sans KR',sans-serif;
+  text-align:center;
+  font-size:52px;
+  margin:4px 0 6px;
+  color:var(--gold-bright);
+  letter-spacing:2px;
+  text-shadow:
+    0 0 1px #000,
+    0 2px 0 #7a5410,
+    0 4px 10px rgba(0,0,0,.6),
+    0 0 26px var(--magic-glow);
+}
+.sub-en{
+  text-align:center;font-family:'Cinzel',serif;font-size:13px;letter-spacing:.25em;
+  color:rgba(241,227,189,.55); margin-bottom:18px;
+}
+.tagline{
+  text-align:center;color:var(--parchment-dark);font-size:15px;line-height:1.7;margin-bottom:30px;
+}
+.tagline b{color:var(--gold-bright);}
+
+.mode-select{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;}
+.mode-card{
+  position:relative;width:300px;padding:26px 22px 24px;
+  background:linear-gradient(165deg,#3c2a17,#241709);
+  border:2px solid rgba(232,196,104,.3);
+  border-radius:14px;cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  box-shadow:0 6px 0 rgba(0,0,0,.4), 0 10px 24px rgba(0,0,0,.5);
+}
+.mode-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--gold-bright);
+  box-shadow:0 10px 0 rgba(0,0,0,.4), 0 18px 34px rgba(0,0,0,.6), 0 0 26px var(--magic-glow);
+}
+.mode-card .icon{
+  width:56px;height:56px;margin-bottom:14px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+  background:radial-gradient(circle at 35% 30%, #fff3, transparent 60%), linear-gradient(160deg,#6a4a22,#2e1c0a);
+  border:1px solid rgba(232,196,104,.5);
+}
+.mode-card h3{
+  font-family:'Noto Sans KR',sans-serif;font-size:20px;margin:0 0 8px;color:var(--gold-bright);
+}
+.mode-card p{margin:0;font-size:13.5px;line-height:1.6;color:var(--parchment-dark);}
+.mode-card .cta{
+  display:inline-block;margin-top:14px;font-size:12px;font-family:'Cinzel',serif;letter-spacing:.15em;
+  color:var(--gold);border-top:1px solid rgba(232,196,104,.3);padding-top:10px;width:100%;
+}
+
+/* ---------- GAME ---------- */
+#screen-game{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 0%, rgba(138,92,246,.08), transparent 60%),
+    repeating-linear-gradient(115deg, #241a10 0 2px, #2b1f12 2px 4px),
+    linear-gradient(180deg,#1b130c,#120d08 70%);
+  padding:18px 22px 40px;
+}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1200px;margin:0 auto 18px;padding:10px 18px;
+  background:linear-gradient(180deg,#30200f,#1d1309);
+  border:1px solid rgba(232,196,104,.3);border-radius:10px;
+}
+.topbar .brand{display:flex;align-items:center;gap:10px;}
+.topbar .brand .badge{
+  width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5,transparent 60%),linear-gradient(160deg,#6a4a22,#2e1c0a);
+  border:1px solid rgba(232,196,104,.5);display:flex;align-items:center;justify-content:center;font-size:15px;
+}
+.topbar .brand .names b{font-family:'Noto Sans KR',sans-serif;font-size:16px;color:var(--gold-bright);display:block;}
+.topbar .brand .names span{font-size:11.5px;color:var(--parchment-dark);}
+.btn-ghost{
+  background:transparent;border:1px solid rgba(232,196,104,.5);color:var(--parchment);
+  font-family:'Jua',sans-serif;font-size:13px;padding:8px 14px;border-radius:8px;cursor:pointer;
+  transition:.15s;
+}
+.btn-ghost:hover{background:rgba(232,196,104,.12);}
+
+.game-main{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr;gap:20px;}
+@media(max-width:920px){.game-main{grid-template-columns:1fr;}}
+
+.panel{
+  background:linear-gradient(165deg,#3a2614,#221506);
+  border:1px solid rgba(232,196,104,.3);border-radius:14px;padding:16px 18px;
+  box-shadow:0 8px 20px rgba(0,0,0,.4);
+}
+.panel h4{
+  margin:0 0 12px;font-family:'Noto Sans KR',sans-serif;font-size:14.5px;color:var(--gold-bright);
+  display:flex;align-items:center;gap:8px;
+}
+.left-col{display:flex;flex-direction:column;gap:16px;}
+
+/* target row */
+.target-row{display:flex;align-items:center;gap:18px;}
+.vial-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.vial{
+  width:72px;height:92px;
+  clip-path: polygon(30% 0%, 70% 0%, 70% 14%, 92% 40%, 92% 92%, 8% 92%, 8% 40%);
+  background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 30%), #888;
+  border:2px solid rgba(255,255,255,.25);
+  position:relative;
+  transition:background .25s ease, box-shadow .25s ease;
+}
+.vial.glow{box-shadow:0 0 24px 6px currentColor;}
+.vial-label{font-size:11px;color:var(--parchment-dark);font-family:'Cinzel',serif;letter-spacing:.1em;}
+.status-pill{
+  font-size:12px;padding:6px 12px;border-radius:20px;border:1px solid rgba(232,196,104,.4);
+  color:var(--parchment-dark);background:rgba(0,0,0,.25);
+}
+.status-pill.ready{color:#1b1206;background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));border-color:transparent;font-weight:bold;}
+
+/* workbench / cauldron */
+.workbench{
+  position:relative;min-height:300px;border-radius:14px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,210,130,.08), transparent 55%),
+    repeating-linear-gradient(90deg, #4a3118 0 18px, #432c14 18px 36px);
+  border:2px solid rgba(232,196,104,.3);
+  box-shadow: inset 0 0 60px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+.workbench .wb-label{
+  position:absolute;top:10px;left:14px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.18em;
+  color:rgba(241,227,189,.45);
+}
+.workbench .wb-hint{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:rgba(241,227,189,.3);font-size:14px;text-align:center;padding:30px;
+  pointer-events:none;
+}
+.dab{
+  position:absolute;width:46px;height:46px;
+  border-radius:42% 58% 61% 39% / 49% 40% 60% 51%;
+  box-shadow:0 4px 10px rgba(0,0,0,.5), inset -4px -4px 8px rgba(0,0,0,.25), inset 4px 4px 10px rgba(255,255,255,.18);
+  animation:plop .25s ease;
+}
+@keyframes plop{from{transform:scale(0.2) rotate(0deg);opacity:0;}to{transform:scale(1) rotate(var(--r,0deg));opacity:1;}}
+.cauldron-glow{
+  position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);
+  width:260px;height:120px;border-radius:50%;
+  background:radial-gradient(circle, var(--magic-glow), transparent 70%);
+  filter:blur(6px);opacity:0;transition:opacity .3s;
+}
+.cauldron-glow.active{opacity:1;}
+
+#paint-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;border-radius:12px;z-index:2}
+.knife-cursor{position:absolute;z-index:4;pointer-events:none;font-size:39px;filter:drop-shadow(2px 5px 3px #0008);transform:translate(-25%,-65%) rotate(-30deg);display:none}
+.workbench .wb-hint{z-index:1}
+.workbench{background:linear-gradient(155deg,#fffefa,#f1eee8)!important;border:3px solid #b48c50!important;box-shadow:inset 0 0 24px #b9aa8b35,0 7px 18px #0005!important}
+.workbench .wb-label{color:#8e7c68!important;z-index:3}.workbench .wb-hint{color:#8e7c68!important}
+#paint-canvas{cursor:none!important}
+.knife-cursor{font-size:0!important;width:82px;height:18px;transform:translate(-15%,-30%) rotate(-28deg)!important;border-radius:70% 12% 70% 8%;background:linear-gradient(170deg,#fafafa,#a5afb2 48%,#677276 80%,#e7e9e7);border:1px solid #677276;box-shadow:1px 2px 5px #0005!important}
+.knife-cursor:after{content:'';position:absolute;left:70px;top:6px;width:65px;height:12px;background:linear-gradient(#7d5337,#39271c);border-radius:3px 7px 7px 3px;transform:rotate(7deg)}
+.tube-cursor{position:absolute;z-index:5;pointer-events:none;display:none;width:35px;height:83px;transform:translate(-50%,-93%) rotate(-28deg);filter:drop-shadow(3px 5px 3px #0008)}
+.tube-body{position:absolute;top:11px;left:4px;width:28px;height:59px;border-radius:6px 6px 9px 9px;border:2px solid #ddd9;background:linear-gradient(90deg,#fff8,transparent 38%,#0003 95%),var(--tube-color,#e44)}
+.tube-cap{position:absolute;top:0;left:12px;width:12px;height:15px;border-radius:3px;background:#bfbfbf}
+.tube-tip{position:absolute;bottom:0;left:11px;width:13px;height:16px;background:#ddd;clip-path:polygon(0 0,100% 0,65% 100%,35% 100%)}
+.sample-ring{position:absolute;z-index:6;pointer-events:none;display:none;width:74px;height:74px;border:3px solid #ffe9a8;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #3b2a18,0 0 15px #0008;background:#fff2}
+/* toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.btn-tool{
+  background:linear-gradient(180deg,#5c3d22,#2e1c0c);
+  border:1px solid rgba(232,196,104,.45);color:var(--parchment);
+  font-family:'Jua',sans-serif;font-size:13px;padding:9px 14px;border-radius:8px;cursor:pointer;
+  display:flex;align-items:center;gap:6px;transition:.15s;
+}
+.btn-tool:hover{border-color:var(--gold-bright);box-shadow:0 0 12px rgba(232,196,104,.3);}
+.btn-tool:active{transform:translateY(1px);}
+.toolbar .hint-txt{font-size:12px;color:rgba(241,227,189,.5);margin-left:auto;}
+
+/* bottle rack */
+.bottle-rack{display:flex;gap:14px;justify-content:space-between;padding-top:4px;flex-wrap:wrap;}
+.bottle{
+  display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;
+  background:transparent;border:none;
+}
+.bottle .glass{
+  width:42px;height:62px;border-radius:8px 8px 14px 14px;position:relative;
+  border:2px solid rgba(255,255,255,.35);
+  box-shadow:0 6px 14px rgba(0,0,0,.45);
+  overflow:hidden;
+  transition:transform .15s ease;
+  background:linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,0) 40%);
+}
+.bottle .glass::after{
+  content:"";position:absolute;left:6px;top:4px;width:6px;height:70%;
+  background:rgba(255,255,255,.35);border-radius:4px;
+}
+.bottle .cork{width:16px;height:10px;background:linear-gradient(180deg,#caa15e,#8a6a35);border-radius:3px 3px 1px 1px;margin-bottom:-2px;}
+.bottle span.lbl{font-size:11px;color:var(--parchment-dark);}
+.bottle:hover .glass{transform:translateY(-4px) scale(1.04);}
+.bottle:active .glass{transform:translateY(0) scale(.97);}
+
+/* right column */
+.right-col{display:flex;flex-direction:column;gap:16px;}
+.current-vial-row{display:flex;align-items:center;gap:16px;}
+.current-box{flex:1;}
+.current-box .swatch{
+  width:100%;height:46px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:repeating-conic-gradient(#2c2015 0 90deg, #241a10 0 180deg) ; /* empty pattern */
+  background-size:12px 12px;
+}
+.current-box .cap{font-size:11.5px;color:rgba(241,227,189,.5);margin-top:6px;}
+.btn-score{
+  width:100%;margin-top:12px;padding:13px;border-radius:10px;border:none;cursor:pointer;
+  font-family:'Noto Sans KR',sans-serif;font-size:16px;letter-spacing:1px;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));
+  color:#2b1c06;box-shadow:0 6px 0 #7a5410, 0 10px 22px rgba(0,0,0,.4);
+  transition:.15s;
+}
+.btn-score:hover{filter:brightness(1.07);}
+.btn-score:active{transform:translateY(3px);box-shadow:0 3px 0 #7a5410;}
+.btn-score:disabled{opacity:.4;cursor:not-allowed;filter:none;}
+
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;
+  border-bottom:1px dashed rgba(232,196,104,.25);font-size:13.5px;}
+.stat-row:last-of-type{border-bottom:none;}
+.stat-row b{color:var(--gold-bright);font-size:16px;}
+.btn-outline{
+  width:100%;margin-top:10px;padding:10px;border-radius:8px;cursor:pointer;
+  background:transparent;border:1px solid rgba(232,196,104,.5);color:var(--parchment);
+  font-family:'Jua',sans-serif;font-size:13px;
+}
+.btn-outline:hover{background:rgba(232,196,104,.12);}
+
+.hint-panel p{font-size:13px;line-height:1.7;color:rgba(241,227,189,.75);margin:0 0 8px;}
+.hint-panel p:last-child{margin-bottom:0;}
+
+/* gallery (lab mode) */
+.gallery-save{display:flex;gap:8px;margin-bottom:12px;}
+.gallery-save input{
+  flex:1;padding:9px 10px;border-radius:8px;border:1px solid rgba(232,196,104,.4);
+  background:rgba(0,0,0,.25);color:var(--parchment);font-family:'Jua',sans-serif;font-size:13px;
+}
+.gallery-save button{
+  padding:9px 14px;border-radius:8px;border:none;cursor:pointer;background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));
+  color:#2b1c06;font-family:'Noto Sans KR',sans-serif;font-size:12.5px;
+}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-height:220px;overflow-y:auto;}
+.gal-item{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.gal-item .sw{width:40px;height:52px;border-radius:40% 40% 50% 50%/55% 55% 45% 45%;border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 8px rgba(0,0,0,.4);}
+.gal-item span{font-size:10.5px;color:var(--parchment-dark);text-align:center;}
+.gallery-empty{font-size:12.5px;color:rgba(241,227,189,.4);text-align:center;padding:20px 0;}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:50;}
+.modal-bg.active{display:flex;}
+.modal-card{
+  width:min(380px,88vw);padding:30px 28px;border-radius:16px;text-align:center;
+  background:linear-gradient(165deg,#3c2a17,#1d1206);border:2px solid var(--gold);
+  box-shadow:0 0 50px var(--magic-glow), 0 20px 50px rgba(0,0,0,.6);
+}
+.modal-card .grade{font-family:'Noto Sans KR',sans-serif;font-size:56px;color:var(--gold-bright);
+  text-shadow:0 0 24px var(--magic-glow);margin:0 0 6px;}
+.modal-card .pct{font-size:16px;color:var(--parchment-dark);margin-bottom:14px;}
+.modal-card .msg{font-size:14px;color:var(--parchment);margin-bottom:20px;line-height:1.6;}
+.modal-card button{
+  padding:11px 24px;border-radius:9px;border:none;cursor:pointer;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));
+  font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#2b1c06;
+}
+
+/* Typography refinement: keep the original alchemist theme, improve Korean readability. */
+h1.title {font-weight:600;letter-spacing:-.045em;line-height:1.2;text-shadow:0 2px 0 #7a5410,0 4px 10px rgba(0,0,0,.48),0 0 20px rgba(138,92,246,.22);}
+.mode-card h3 {font-weight:600;letter-spacing:-.035em;line-height:1.45;}
+.topbar .brand .names b {font-weight:600;letter-spacing:-.03em;}
+.panel h4 {font-weight:600;letter-spacing:-.025em;line-height:1.5;}
+.btn-score,.gallery-save button,.modal-card button {font-weight:600;letter-spacing:0;}
+.modal-card .grade {font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="sparkle" style="left:8%; animation-delay:0s;"></div>
+<div class="sparkle" style="left:22%; animation-delay:1.3s;"></div>
+<div class="sparkle" style="left:48%; animation-delay:2.6s;"></div>
+<div class="sparkle" style="left:68%; animation-delay:.6s;"></div>
+<div class="sparkle" style="left:84%; animation-delay:3.4s;"></div>
+
+<!-- HOME SCREEN -->
+<section id="screen-home" class="screen active">
+  <div class="home-frame">
+    <span class="corner tr">✦</span>
+    <span class="corner bl">✦</span>
+    <div class="eyebrow">ISU ART LAB · PIGMENT GUILD</div>
+    <div class="school-tag">이수중학교 미술실에서 시작하는 색채 실험</div>
+    <h1 class="title">조색 마스터</h1>
+    <div class="sub-en">THE COLOUR ALCHEMIST</div>
+    <p class="tagline">물감을 직접 짜고, 나이프로 섞어 <b>나만의 색</b>을 만들어 봐!<br>진짜 연금술사처럼, 색의 비밀을 깨우쳐 보자.</p>
+    <div class="mode-select">
+      <div class="mode-card" data-mode="challenge" onclick="selectMode('challenge')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){selectMode('challenge');}">
+        <div class="icon">🎯</div>
+        <h3>절대색감 챌린지</h3>
+        <p>목표 색을 똑같이 만들어라! 일치율과 등급에 도전해 보자.</p>
+        <div class="cta">PLAY CHALLENGE →</div>
+      </div>
+      <div class="mode-card" data-mode="lab" onclick="selectMode('lab')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){selectMode('lab');}">
+        <div class="icon">🧪</div>
+        <h3>자유 조색 연구소</h3>
+        <p>마음껏 물감을 섞고 실험하자. 나만의 색에 이름도 붙여 보자.</p>
+        <div class="cta">ENTER THE LAB →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME SCREEN -->
+<section id="screen-game" class="screen">
+  <div class="topbar">
+    <div class="brand">
+      <div class="badge">🎨</div>
+      <div class="names">
+        <b>이수중 미술 조색마스터</b>
+        <span id="mode-label">절대색감 챌린지</span>
+      </div>
+    </div>
+    <button class="btn-ghost" onclick="goHome()">⟲ 모드 선택</button>
+  </div>
+
+  <div class="game-main">
+    <div class="left-col">
+
+      <div class="panel target-row" id="target-panel">
+        <div class="vial-wrap">
+          <div class="vial" id="target-vial"></div>
+          <div class="vial-label">목표 색상</div>
+        </div>
+        <div style="flex:1;">
+          <h4 style="margin-bottom:6px;">🔮 이 색을 재현하라</h4>
+          <p style="margin:0;font-size:12.5px;color:rgba(241,227,189,.6);">물감을 짜고 섞어서 왼쪽의 신비한 색과 최대한 가깝게 만들어 보세요.</p>
+        </div>
+        <div class="status-pill" id="status-pill">대기 중</div>
+      </div>
+
+      <div class="panel" style="padding:14px;">
+        <div class="workbench" id="workbench">
+          <div class="wb-label">물감 팔레트 · MIXING PALETTE</div>
+          <div class="wb-hint" id="wb-hint">아래 물감병을 눌러 물감을 짜고, 나이프를 드래그해 섞으세요</div>
+          <div class="cauldron-glow" id="cauldron-glow"></div><canvas id="paint-canvas"></canvas><div id="knife-cursor" class="knife-cursor"></div><div id="tube-cursor" class="tube-cursor"><div class="tube-cap"></div><div class="tube-body"></div><div class="tube-tip"></div></div><div id="sample-ring" class="sample-ring"></div>
+        </div>
+        <div class="toolbar" style="margin-top:14px;">
+          <button class="btn-tool" id="knife-btn" onclick="mixColors()">🔪 나이프 혼합 모드</button><button class="btn-tool" id="sample-btn" onclick="startSampling()" style="display:none">🔍 채점 영역 선택</button>
+          <button class="btn-tool" onclick="undoDab()">↺ 되돌리기</button>
+          <button class="btn-tool" onclick="clearPalette()">⟲ 팔레트 비우기</button>
+          <span class="hint-txt">물감병 클릭 → 팔레트에 짜기 → 마우스로 나이프 문질러 섞기</span>
+        </div>
+        <div class="bottle-rack" id="bottle-rack" style="margin-top:18px;"></div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="panel">
+        <h4>⚗ 지금 만든 색</h4>
+        <div class="current-vial-row">
+          <div class="current-box">
+            <div class="swatch" id="current-swatch"></div>
+            <div class="cap" id="current-cap">물감을 섞어 보세요</div>
+          </div>
+        </div>
+        <button class="btn-score" id="btn-score" onclick="scoreMix()" disabled>✦ 완성 · 영역 선택 후 채점 ✦</button>
+      </div>
+
+      <div class="panel" id="stats-panel">
+        <h4>🏆 도전 기록</h4>
+        <div style="margin:4px 0 12px"><div style="font-size:12px;color:var(--parchment-dark);margin-bottom:7px">🎯 목표 색상 난이도</div><div style="display:flex;gap:7px" id="difficulty-controls"><button class="btn-tool" data-difficulty="easy" onclick="setDifficulty('easy')">하 · 2색</button><button class="btn-tool" data-difficulty="medium" onclick="setDifficulty('medium')">중 · 3색</button><button class="btn-tool" data-difficulty="hard" onclick="setDifficulty('hard')">상 · 4색</button></div><div id="difficulty-caption" style="font-size:11px;color:var(--parchment-dark);margin-top:7px"></div></div><div class="stat-row"><span>현재 라운드</span><b id="stat-round">1</b></div>
+        <div class="stat-row"><span>최고 일치율</span><b id="stat-best">—</b></div>
+        <div class="stat-row"><span>완료한 도전</span><b id="stat-done">0</b></div>
+        <button class="btn-outline" onclick="newTarget()">🔄 새 목표 색상</button>
+      </div>
+
+      <div class="panel" id="gallery-panel" style="display:none;">
+        <h4>📖 나의 컬러 도감</h4>
+        <div class="gallery-save">
+          <input type="text" id="gal-name" placeholder="색 이름을 지어주세요" maxlength="12">
+          <button onclick="saveToGallery()">저장</button>
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+          <div class="gallery-empty">아직 저장한 색이 없어요.<br>물감을 섞고 이름을 붙여 보세요!</div>
+        </div>
+      </div>
+
+      <div class="panel hint-panel">
+        <h4>💡 조색 힌트</h4>
+        <p>물감을 조금씩 더해 색의 변화를 관찰하세요. 흰색은 밝게, 검정은 어둡게 만드는 데 도움이 됩니다.</p>
+        <p>디지털 색상 혼합은 실제 물감의 물리적 혼합과 차이가 있을 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT MODAL -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal-card">
+    <div class="grade" id="modal-grade">A</div>
+    <div class="pct" id="modal-pct">일치율 92%</div>
+    <div class="msg" id="modal-msg">훌륭해요! 색의 비밀에 한 걸음 더 가까워졌어요.</div>
+    <button onclick="closeModal()">계속하기</button>
+  </div>
+</div>
+
+<script>
+const PAINTS = [
+  {name:'흰색', rgb:[245,245,240]},
+  {name:'노랑', rgb:[242,194,48]},
+  {name:'빨강', rgb:[214,55,47]},
+  {name:'자홍', rgb:[194,58,123]},
+  {name:'파랑', rgb:[43,78,163]},
+  {name:'청록', rgb:[31,143,138]},
+  {name:'갈색', rgb:[122,74,42]},
+  {name:'검정', rgb:[28,28,28]},
+];
+
+let state = {
+  mode: 'challenge',
+  dabs: [],
+  mixedColor: null,
+  target: null,
+  round: 1,
+  bestMatch: {easy:null, medium:null, hard:null},
+  done: 0,
+  gallery: [],
+};
+
+function rgbToCss(rgb){ return 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')'; }
+
+function mixPaints(idxList){
+  if(idxList.length === 0) return null;
+  let t = [0,0,0];
+  idxList.forEach(function(i){
+    const c = PAINTS[i].rgb;
+    t[0]+=c[0]; t[1]+=c[1]; t[2]+=c[2];
+  });
+  const n = idxList.length;
+  return [Math.round(t[0]/n), Math.round(t[1]/n), Math.round(t[2]/n)];
+}
+
+// Exactly 100 distinct reproducible target colors: 34 easy, 33 medium, 33 hard.
+// Difficulty means the number of DIFFERENT paint bottles in the recipe.
+const DIFFICULTY_INFO = {easy:{label:'하',n:2,count:34},medium:{label:'중',n:3,count:33},hard:{label:'상',n:4,count:33}};
+const TARGET_RECIPES = (() => {
+  const result={easy:[],medium:[],hard:[]};
+  const seen=new Set();
+  // Enumerate distinct paint combinations and varying mixing proportions.
+  for (const [difficulty,info] of Object.entries(DIFFICULTY_INFO)) {
+    const candidates=[];
+    function choose(start,indices){
+      if(indices.length===info.n){
+        function weights(pos,counts){
+          if(pos===indices.length){
+            const picks=[];
+            indices.forEach((idx,j)=>{for(let k=0;k<counts[j];k++)picks.push(idx);});
+            const rgb=mixPaints(picks);
+            candidates.push({rgb,counts:indices.map((idx,j)=>[idx,counts[j]])});
+            return;
+          }
+          for(let w=1;w<=4;w++)weights(pos+1,[...counts,w]);
+        }
+        weights(0,[]);return;
+      }
+      for(let i=start;i<PAINTS.length;i++)choose(i+1,[...indices,i]);
+    }
+    choose(0,[]);
+    // Sort by hue, then spread selections around the wheel and through brightness levels.
+    const hsv=(rgb)=>{
+      const [r,g,b]=rgb.map(x=>x/255),max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+      let h=0;
+      if(d){if(max===r)h=((g-b)/d+6)%6;else if(max===g)h=(b-r)/d+2;else h=(r-g)/d+4;}
+      return [h/6, max, d];
+    };
+    candidates.sort((a,b)=>{const x=hsv(a.rgb),y=hsv(b.rgb);return x[0]-y[0]||x[1]-y[1];});
+    const count=info.count;
+    // Interleave candidates from separated sections of hue-sorted space.
+    for(let offset=0;offset<candidates.length && result[difficulty].length<count;offset++){
+      const index=(Math.floor(offset/count)+ (offset%count)*Math.floor(candidates.length/count))%candidates.length;
+      const candidate=candidates[index],key=candidate.rgb.join(',');
+      if(seen.has(key))continue;
+      seen.add(key);result[difficulty].push(candidate);
+    }
+    if(result[difficulty].length<count)throw Error('Not enough unique target colors: '+difficulty);
+  }
+  return result;
+})();
+let selectedDifficulty='easy';
+const targetDecks={easy:[],medium:[],hard:[]};
+function generateTarget(){
+  const deck=targetDecks[selectedDifficulty];
+  if(!deck.length){
+    for(let i=0;i<TARGET_RECIPES[selectedDifficulty].length;i++)deck.push(i);
+    for(let i=deck.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [deck[i],deck[j]]=[deck[j],deck[i]];
+    }
+  }
+  return TARGET_RECIPES[selectedDifficulty][deck.pop()].rgb.slice();
+}
+function updateDifficultyUI(){
+  document.querySelectorAll('[data-difficulty]').forEach(btn=>{
+    const active=btn.dataset.difficulty===selectedDifficulty;
+    btn.style.background=active?'linear-gradient(180deg,#ffe9a8,#b8860b)':'';
+    btn.style.color=active?'#2b1c06':'';
+    btn.style.borderColor=active?'#ffe9a8':'';
+    btn.setAttribute('aria-pressed',String(active));
+  });
+  const info=DIFFICULTY_INFO[selectedDifficulty];
+  document.getElementById('difficulty-caption').textContent=info.label+' 난이도 · 서로 다른 물감 '+info.n+'종 혼합 · 목표 색상 '+info.count+'종';
+}
+function setDifficulty(difficulty){
+  if(!DIFFICULTY_INFO[difficulty])return;
+  selectedDifficulty=difficulty;
+  updateDifficultyUI();
+  // newTarget increments the round; keep existing best/completion records.
+  newTarget();
+}
+
+function renderBottles(){
+  const rack = document.getElementById('bottle-rack');
+  rack.innerHTML = '';
+  PAINTS.forEach(function(p, idx){
+    const btn = document.createElement('button');
+    btn.className = 'bottle';
+    btn.onclick = function(){ addDab(idx); };
+    btn.innerHTML =
+      '<div class="cork"></div>' +
+      '<div class="glass" style="background-color:' + rgbToCss(p.rgb) + ';"></div>' +
+      '<span class="lbl">' + p.name + '</span>';
+    rack.appendChild(btn);
+  });
+}
+
+// Canvas pigment simulation: deposited paint is stored as local pigment and opacity.
+const CW=460,CH=260;
+let pigments=new Float32Array(CW*CH*4),paintHistory=[],paintCount=0;
+let activeKnife=true,dragging=false,lastPoint=null,selectedPaint=0;
+let canvas,ctx,preview,previewCtx,knifeCursor,tubeCursor,sampleRing;
+let sampling=false,sampleResult=null;
+let toolMode="knife",strokeSaved=false;
+function setupCanvas(){
+ canvas=document.getElementById('paint-canvas');canvas.width=CW;canvas.height=CH;
+ ctx=canvas.getContext('2d',{willReadFrequently:true});
+ knifeCursor=document.getElementById('knife-cursor');tubeCursor=document.getElementById('tube-cursor');sampleRing=document.getElementById('sample-ring');
+ canvas.addEventListener('pointerdown',e=>{e.preventDefault();const q=point(e);if(sampling){chooseSample(q);return;}canvas.setPointerCapture(e.pointerId);dragging=true;lastPoint=q;snapshot();if(!activeKnife)deposit(q.x,q.y,selectedPaint,15);drawCanvas();});
+ canvas.addEventListener('pointermove',e=>{const q=point(e);moveCursor(q);if(!dragging||sampling)return;const d=Math.hypot(q.x-lastPoint.x,q.y-lastPoint.y);if(activeKnife)smear(lastPoint,q);else{const n=Math.max(1,Math.ceil(d/5));for(let k=1;k<=n;k++)deposit(lastPoint.x+(q.x-lastPoint.x)*k/n,lastPoint.y+(q.y-lastPoint.y)*k/n,selectedPaint,12);}lastPoint=q;drawCanvas();});
+ for(const type of ['pointerup','pointercancel'])canvas.addEventListener(type,()=>{if(dragging){dragging=false;lastPoint=null;updateMixed();}});
+ canvas.addEventListener('pointerleave',()=>{knifeCursor.style.display='none';tubeCursor.style.display='none';if(sampling)sampleRing.style.display='none';});
+ drawCanvas();
+}
+function moveCursor(q){
+ const x=q.x/CW*100+'%',y=q.y/CH*100+'%';
+ knifeCursor.style.display=(!sampling&&activeKnife)?'block':'none';
+ tubeCursor.style.display=(!sampling&&!activeKnife)?'block':'none';
+ sampleRing.style.display=sampling?'block':'none';
+ for(const el of [knifeCursor,tubeCursor,sampleRing]){el.style.left=x;el.style.top=y;}
+}
+function startSampling(){if(!state.mixedColor)return;sampling=true;dragging=false;document.getElementById('sample-btn').textContent='🔍 팔레트에서 채점할 색을 클릭하세요';document.getElementById('sample-btn').style.display='inline-flex';knifeCursor.style.display='none';tubeCursor.style.display='none';document.getElementById('current-cap').textContent='채점할 색 영역의 중심을 클릭하세요 (원형 범위 평균 + 균일도 평가)';}
+function chooseSample(q){
+ const R=27;let sum=[0,0,0],sumSq=[0,0,0],weight=0,coverage=0;
+ for(let y=Math.max(0,Math.floor(q.y-R));y<Math.min(CH,Math.ceil(q.y+R));y++)for(let x=Math.max(0,Math.floor(q.x-R));x<Math.min(CW,Math.ceil(q.x+R));x++){
+ const dist=Math.hypot(x-q.x,y-q.y);if(dist>R)continue;const i=(y*CW+x)*4,a=pigments[i+3];if(a<.20)continue;
+ const w=a*(1-dist/R*.3);weight+=w;coverage++;for(let k=0;k<3;k++){sum[k]+=pigments[i+k]*w;sumSq[k]+=pigments[i+k]*pigments[i+k]*w;}
+ }
+ if(coverage<180){alert('물감이 충분히 칠해진 영역을 선택해 주세요.');return;}
+ const rgb=sum.map(v=>Math.round(v/weight));const variance=sum.reduce((acc,v,k)=>acc+Math.max(0,sumSq[k]/weight-(v/weight)**2),0)/3;
+ const uniformity=Math.max(0,Math.min(1,1-Math.sqrt(variance)/85));
+ const coverageFactor=Math.min(1,coverage/(Math.PI*R*R)*1.5);
+ const match=colorDistancePct(rgb,state.target);
+ const pct=Math.max(0,Math.min(100,match-(1-uniformity)*12-(1-coverageFactor)*8));
+ sampleResult={rgb,pct,uniformity,coverage};sampling=false;sampleRing.style.display='none';document.getElementById('sample-btn').textContent='🔍 채점 영역 다시 선택';showScore(pct,rgb,uniformity);
+}
+function point(e){let r=canvas.getBoundingClientRect();return {x:Math.max(0,Math.min(CW-1,(e.clientX-r.left)/r.width*CW)),y:Math.max(0,Math.min(CH-1,(e.clientY-r.top)/r.height*CH))};}
+function snapshot(){paintHistory.push(pigments.slice());if(paintHistory.length>15)paintHistory.shift();}
+function deposit(x,y,idx,radius=23){
+ const rgb=PAINTS[idx].rgb;
+ for(let yy=Math.max(0,Math.floor(y-radius));yy<Math.min(CH,Math.ceil(y+radius));yy++)for(let xx=Math.max(0,Math.floor(x-radius));xx<Math.min(CW,Math.ceil(x+radius));xx++){
+ const d=Math.hypot(xx-x,yy-y)/radius;if(d>=1)continue;
+ const i=(yy*CW+xx)*4,old=pigments[i+3],w=Math.min(.94,(1-d*d)*.96);
+ const weight=old*(1-w)+w;
+ for(let k=0;k<3;k++)pigments[i+k]=(pigments[i+k]*old*(1-w)+rgb[k]*w)/(weight||1);
+ pigments[i+3]=Math.min(1,weight);
+ }
+ paintCount++;document.getElementById('wb-hint').style.display='none';
+}
+function smear(a,b){
+ const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy);
+ if(dist<.5)return;
+ const steps=Math.min(90,Math.ceil(dist/2.8));
+ const ux=dx/dist,uy=dy/dist,sideX=-uy,sideY=ux;
+ for(let t=1;t<=steps;t++){
+ const x=a.x+dx*t/steps,y=a.y+dy*t/steps;
+ // A palette knife is a broad, flat blade: sweep pigment from behind to ahead.
+ const old=pigments.slice();
+ for(let lateral=-17;lateral<=17;lateral++){
+ const edge=Math.sqrt(Math.max(0,1-(lateral/18)**2));
+ for(let forward=-7;forward<=9;forward++){
+ const px=Math.round(x+sideX*lateral+ux*forward),py=Math.round(y+sideY*lateral+uy*forward);
+ if(px<1||px>=CW-1||py<1||py>=CH-1)continue;
+ const sourceX=Math.round(px-ux*(6+edge*4)),sourceY=Math.round(py-uy*(6+edge*4));
+ if(sourceX<0||sourceX>=CW||sourceY<0||sourceY>=CH)continue;
+ const i=(py*CW+px)*4,j=(sourceY*CW+sourceX)*4;
+ const oa=old[i+3],sa=old[j+3];if(oa<.02&&sa<.02)continue;
+ const pressure=.34*edge*(1-Math.abs(forward)/14);
+ // Wet pigment is pulled forward; neighboring colors are blended along the edge.
+ const mix=pressure*sa,remain=oa*(1-pressure*.45),total=remain+mix;
+ if(total<.0001)continue;
+ for(let k=0;k<3;k++)pigments[i+k]=(old[i+k]*remain+old[j+k]*mix)/total;
+ pigments[i+3]=Math.min(1,total);
+ }
+ }
+ }
+}
+function drawCanvas(){
+ let img=ctx.createImageData(CW,CH),d=img.data;
+ for(let i=0;i<CW*CH;i++){
+ let p=i*4,a=pigments[p+3];if(a<.025)continue;
+ const shine=1+Math.min(.10,Math.max(-.06,(a-.5)*.13));
+ for(let k=0;k<3;k++)d[p+k]=Math.max(0,Math.min(255,pigments[p+k]*shine));
+ d[p+3]=Math.min(255,Math.round(a*255));
+ }
+ ctx.clearRect(0,0,CW,CH);ctx.putImageData(img,0,0);
+}
+function renderWorkbench(){drawCanvas();document.getElementById('wb-hint').style.display=paintCount?'none':'flex';}
+function addDab(idx){
+ snapshot();selectedPaint=idx;tubeCursor.style.setProperty('--tube-color',rgbToCss(PAINTS[idx].rgb));
+ const n=paintCount,x=CW*(.43+(n%3-1)*.055),y=CH*(.48+(Math.floor(n/3)%3-1)*.055);
+ deposit(x,y,idx,27);drawCanvas();updateMixed();
+}
+function undoDab(){if(!paintHistory.length)return;pigments=paintHistory.pop();paintCount=Math.max(0,paintCount-1);drawCanvas();updateMixed();}
+function clearPalette(){sampling=false;sampleRing.style.display='none';snapshot();pigments.fill(0);paintCount=0;drawCanvas();updateMixed();}
+function mixColors(){activeKnife=!activeKnife;sampling=false;document.getElementById('knife-btn').textContent=activeKnife?'🔪 나이프 혼합 모드':'🧴 물감 튜브 칠하기 모드';knifeCursor.style.display='none';tubeCursor.style.display='none';sampleRing.style.display='none';}
+function updateMixed(){
+ let sum=[0,0,0],weight=0;
+ for(let i=0;i<CW*CH;i+=3){const p=i*4,a=pigments[p+3];if(a<.12)continue;weight+=a;for(let k=0;k<3;k++)sum[k]+=pigments[p+k]*a;}
+ state.mixedColor=weight>0?sum.map(v=>Math.round(v/weight)):null;
+ renderCurrent();
+}
+function renderCurrent(){
+ const sw=document.getElementById('current-swatch'),cap=document.getElementById('current-cap'),btn=document.getElementById('btn-score');
+ if(state.mixedColor){sw.style.background=rgbToCss(state.mixedColor);cap.textContent='팔레트 평균 · RGB('+state.mixedColor.join(', ')+')';btn.disabled=false;}
+ else{sw.style.background='repeating-conic-gradient(#2c2015 0 90deg,#241a10 0 180deg) 0 0 / 12px 12px';cap.textContent='물감을 짜서 섞어 보세요';btn.disabled=true;}
+}
+
+function renderTarget(){
+  const vial = document.getElementById('target-vial');
+  if(state.target){
+    vial.style.background = rgbToCss(state.target);
+    vial.classList.add('glow');
+    vial.style.color = rgbToCss(state.target);
+  }
+}
+
+function colorDistancePct(a,b){
+  const d = Math.sqrt(Math.pow(a[0]-b[0],2)+Math.pow(a[1]-b[1],2)+Math.pow(a[2]-b[2],2));
+  const maxD = Math.sqrt(3*255*255);
+  return Math.max(0, Math.min(100, 100 - (d/maxD*100)));
+}
+
+function gradeFor(pct){
+  if(pct>=95) return {g:'S', msg:'완벽에 가까운 조색! 당신은 진정한 컬러 알케미스트입니다.'};
+  if(pct>=85) return {g:'A', msg:'훌륭해요! 색의 비밀에 한 걸음 더 가까워졌어요.'};
+  if(pct>=70) return {g:'B', msg:'꽤 비슷해요. 조금만 더 다듬으면 완벽해질 거예요.'};
+  if(pct>=50) return {g:'C', msg:'비슷한 방향이에요. 색의 양을 조절해 다시 시도해 보세요.'};
+  return {g:'D', msg:'아직 멀었어요. 색을 더 신중하게 섞어 보세요.'};
+}
+
+function scoreMix(){if(!state.mixedColor)return;startSampling();}
+function showScore(pct,rgb,uniformity){
+ const g=gradeFor(pct);state.done+=1;state.bestMatch[selectedDifficulty]=state.bestMatch[selectedDifficulty]===null?pct:Math.max(state.bestMatch[selectedDifficulty],pct);updateStats();
+ document.getElementById('modal-grade').textContent=g.g;
+ document.getElementById('modal-pct').textContent='일치율 '+pct.toFixed(1)+'%';
+ document.getElementById('modal-msg').textContent=g.msg+' 선택한 영역의 색: RGB('+rgb.join(', ')+') · 균일도 '+Math.round(uniformity*100)+'%. 팔레트 전체가 아닌 선택한 원형 영역을 채점했습니다.';
+ document.getElementById('modal-bg').classList.add('active');document.getElementById('status-pill').textContent=pct>=85?'완성 ✓':'도전 중';document.getElementById('status-pill').classList.toggle('ready',pct>=85);
+}
+function closeModal(){
+  document.getElementById('modal-bg').classList.remove('active');
+}
+function updateStats(){
+  document.getElementById('stat-round').textContent = state.round;
+  const best = state.bestMatch[selectedDifficulty];
+  document.getElementById('stat-best').textContent = best===null ? '—' : best.toFixed(1)+'%';
+  document.getElementById('stat-done').textContent = state.done;
+}
+function newTarget(){sampling=false;document.getElementById('sample-btn').style.display='none';
+  state.round += 1;
+  state.target = generateTarget();
+  pigments.fill(0);paintCount=0;paintHistory=[];
+  state.dabs = [];
+  state.mixedColor = null;
+  document.getElementById('status-pill').textContent = '대기 중';
+  document.getElementById('status-pill').classList.remove('ready');
+  renderTarget();
+  renderWorkbench();
+  renderCurrent();
+  updateStats();
+}
+
+function saveToGallery(){
+  if(!state.mixedColor){
+    alert('먼저 물감을 섞어 색을 만들어주세요!');
+    return;
+  }
+  const nameInput = document.getElementById('gal-name');
+  const name = nameInput.value.trim() || ('나의 색 ' + (state.gallery.length+1));
+  state.gallery.push({name: name, rgb: state.mixedColor});
+  nameInput.value = '';
+  renderGallery();
+}
+function renderGallery(){
+  const grid = document.getElementById('gallery-grid');
+  if(state.gallery.length === 0){
+    grid.innerHTML = '<div class="gallery-empty">아직 저장한 색이 없어요.<br>물감을 섞고 이름을 붙여 보세요!</div>';
+    return;
+  }
+  grid.innerHTML = '';
+  state.gallery.forEach(function(item){
+    const el = document.createElement('div');
+    el.className = 'gal-item';
+    el.innerHTML = '<div class="sw" style="background:' + rgbToCss(item.rgb) + ';"></div><span>' + item.name + '</span>';
+    grid.appendChild(el);
+  });
+}
+
+function goHome(){
+  document.getElementById('screen-game').classList.remove('active');
+  document.getElementById('screen-home').classList.add('active');
+}
+
+function selectMode(mode){
+  state.mode = mode;
+  pigments.fill(0);paintCount=0;paintHistory=[];
+  state.dabs = [];
+  state.mixedColor = null;
+  state.round = 1;
+  state.bestMatch = {easy:null, medium:null, hard:null};
+  state.done = 0;
+  state.gallery = [];
+
+  document.getElementById('screen-home').classList.remove('active');
+  document.getElementById('screen-game').classList.add('active');
+
+  const isChallenge = mode === 'challenge';
+  document.getElementById('mode-label').textContent = isChallenge ? '절대색감 챌린지' : '자유 조색 연구소';
+  document.getElementById('target-panel').style.display = isChallenge ? 'flex' : 'none';
+  document.getElementById('stats-panel').style.display = isChallenge ? 'block' : 'none';
+  document.getElementById('gallery-panel').style.display = isChallenge ? 'none' : 'block';
+  document.getElementById('btn-score').style.display = isChallenge ? 'block' : 'none';document.getElementById('sample-btn').style.display='none';sampling=false;
+
+  if(isChallenge){
+    updateDifficultyUI();
+    state.target = generateTarget();
+    renderTarget();
+    updateStats();
+  } else {
+    renderGallery();
+  }
+  renderWorkbench();
+  renderCurrent();
+}
+
+// redundant safety-net binding (inline onclick on the cards already calls selectMode directly;
+// this also covers environments where inline attributes are stripped)
+try {
+  document.querySelectorAll('.mode-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      selectMode(card.getAttribute('data-mode'));
+    });
+  });
+} catch(e) { /* ignore - inline onclick already handles navigation */ }
+
+function init(){
+  try { setupCanvas();renderBottles(); } catch(e) { console.error('renderBottles failed', e); }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
